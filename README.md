@@ -7,17 +7,16 @@
 <p align="center">A simple Android importer for Minecraft Bedrock add-ons, packs, ZIP downloads, folders, and worlds.</p>
 
 <p align="center">
-  <a href="https://github.com/Awetspoon/BIX-Bedrock-Importer/releases/latest"><strong>Download the latest BIX APK</strong></a>
+  <a href="https://github.com/Awetspoon/BIX-Bedrock-Importer/releases/latest/download/BIX.apk"><strong>Download BIX.apk</strong></a>
 </p>
 
 ## Download and install
 
-1. Open the [latest BIX release](https://github.com/Awetspoon/BIX-Bedrock-Importer/releases/latest) on your Android phone.
-2. Download `BIX.apk`.
-3. Open the downloaded APK and allow install from your browser or file manager if Android asks.
-4. Open BIX, choose your Bedrock file, ZIP, or extracted folder, then tap **Import with Minecraft**.
+1. On your Android phone, download **BIX.apk** above and open it. If Android asks, allow your browser or file manager to install this APK.
+2. Open BIX and choose **File / ZIP** for a download, or **Extracted Folder** if you already unzipped it.
+3. Tap **Import with Minecraft**. Minecraft opens and finishes importing the pack or world.
 
-After BIX `1.1.4`, the app can also tell you when a newer GitHub release is available and open the download page for you.
+BIX 1.1.4 added a notice for newer GitHub releases. It opens the download page; it does not install updates for you. [Release notes](https://github.com/Awetspoon/BIX-Bedrock-Importer/releases/latest).
 
 ## What BIX does
 
@@ -27,7 +26,7 @@ It checks the Bedrock content you choose, prepares it when needed, then opens Mi
 
 For most downloads, choose **File / ZIP**. Choose **Extracted Folder** only when you already unzipped the add-on or world and can see `manifest.json` or `level.dat` inside.
 
-This build has been checked against the current Bedrock Android update line, including the 26.32 hotfix released on 25 June 2026. BIX reads your installed Minecraft version from Android, so it is not tied to one hardcoded Minecraft version.
+BIX was tested with Minecraft Bedrock 26.32 on Android. It reads the installed Minecraft version, but newer Minecraft versions aren’t covered by that test.
 
 ## Features
 
