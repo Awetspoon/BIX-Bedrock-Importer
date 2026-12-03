@@ -33,6 +33,10 @@ android {
     }
 
     buildTypes {
+        debug {
+            applicationIdSuffix ".ziptest"
+            versionNameSuffix "-ziptest"
+        }
         release {
             if (hasReleaseSigning) signingConfig signingConfigs.release
             minifyEnabled false
