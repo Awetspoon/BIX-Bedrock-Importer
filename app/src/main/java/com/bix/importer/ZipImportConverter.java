@@ -75,6 +75,20 @@ final class ZipImportConverter {
                 return new Plan(SafeArchiveValidator.Type.MCADDON, "", packPrefixes);
             }
         }
+        // Some downloads add a README next to the pack folder rather than inside it.
+        // Only ignore known documentation here; unrelated content must stay ambiguous.
+        List<String> namesWithoutReadme = new ArrayList<>();
+        for (String name : names) {
+            String lower = name.toLowerCase(Locale.ROOT);
+            if (!"readme".equals(lower) && !"readme.txt".equals(lower) && !"readme.md".equals(lower)) {
+                namesWithoutReadme.add(name);
+            }
+        }
+        String packFolder = oneCommonTopFolder(namesWithoutReadme);
+        if (packFolder != null && contains(namesWithoutReadme, packFolder + "manifest.json")
+                && !contains(namesWithoutReadme, packFolder + "level.dat")) {
+            return new Plan(SafeArchiveValidator.Type.MCPACK, packFolder);
+        }
         throw new IOException("The ZIP does not contain a clear Bedrock add-on or world.");
     }
 

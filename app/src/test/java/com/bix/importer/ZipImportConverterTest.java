@@ -26,6 +26,37 @@ public class ZipImportConverterTest {
         }
     }
 
+    @Test public void unwrapsSinglePackAlongsideReadme() throws Exception {
+        File source = zipWithContents(
+                "My Pack/manifest.json",
+                validManifest("resources", "11111111-1111-4111-8111-111111111111",
+                        "22222222-2222-4222-8222-222222222222"),
+                "My Pack/textures/example.txt", "test texture data",
+                "README.txt", "Import instructions"
+        );
+        ZipImportConverter.Plan plan = ZipImportConverter.inspect(source);
+        assertEquals(SafeArchiveValidator.Type.MCPACK, plan.type);
+        assertEquals("My Pack/", plan.stripPrefix);
+        File output = File.createTempFile("converted", ".mcpack");
+        output.deleteOnExit();
+        ZipImportConverter.convert(source, output, plan);
+        SafeArchiveValidator.validate(output, plan.type);
+        try (ZipFile result = new ZipFile(output)) {
+            assertNotNull(result.getEntry("manifest.json"));
+            assertNotNull(result.getEntry("textures/example.txt"));
+            assertNull(result.getEntry("README.txt"));
+        }
+    }
+
+    @Test public void doesNotDiscardAnUnrelatedFileToSelectAPack() throws Exception {
+        try {
+            ZipImportConverter.inspect(zip("My Pack/manifest.json", "other-content.json"));
+            fail("Expected rejection");
+        } catch (java.io.IOException expected) {
+            assertTrue(expected.getMessage().contains("clear Bedrock"));
+        }
+    }
+
     @Test public void detectsWrappedWorld() throws Exception {
         ZipImportConverter.Plan plan = ZipImportConverter.inspect(zip("World/level.dat", "World/db/a"));
         assertEquals(SafeArchiveValidator.Type.MCWORLD, plan.type);
